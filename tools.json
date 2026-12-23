@@ -1,0 +1,80 @@
+[
+  {
+    "name": "hr_law_search",
+    "description": "Search Croatian legislation in Narodne novine (the Official Gazette: laws, decrees, ordinances, decisions, 1990 onward) by title or, with in_text=true, by words in the text. Use Croatian words, e.g. \"zaštiti osobnih podataka\" or \"zakon o radu\". Returns for each act the title, type, date, gazette issue (e.g. \"NN 103/2003\"), act number, ELI and a link; 10 per page by default, pass page to continue. Pair with hr_law_get for the metadata and text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Croatian title words (or text words with in_text=true), e.g. \"zaštiti osobnih podataka\""
+        },
+        "in_text": {
+          "type": "boolean",
+          "description": "Search the full text too (default false: titles only)"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "newest"
+          ],
+          "description": "Result order (default relevance)"
+        },
+        "page": {
+          "type": "number",
+          "description": "Zero-based page number (default 0)"
+        },
+        "per_page": {
+          "type": "number",
+          "description": "Results per page: 10, 20, 50 or 100 (default 10)"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "hr_law_get",
+    "description": "Fetch one Croatian Official Gazette act: its ELI metadata (document type, date of the act, date of publication, issuing body, subject codes, formats; ELI metadata exists for acts from 2015) and its text. Identify the act by eli (e.g. \"https://narodne-novine.nn.hr/eli/sluzbeni/2023/34/596\" or \"sluzbeni/2023/34/596\") or by year + issue + act (gazette year, issue number and act number as in \"NN 34/2023, (596)\"), or by the link returned from hr_law_search. Text is capped at max_chars (default 20000, max 100000); pass offset to read further.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "eli": {
+          "type": "string",
+          "description": "ELI, ELI path or gazette link, e.g. \"sluzbeni/2023/34/596\""
+        },
+        "year": {
+          "type": "number",
+          "description": "Gazette year, e.g. 2023 (with issue and act)"
+        },
+        "issue": {
+          "type": "number",
+          "description": "Gazette issue number within the year, e.g. 34"
+        },
+        "act": {
+          "type": "string",
+          "description": "Act number within the issue, e.g. \"596\""
+        },
+        "part": {
+          "type": "string",
+          "enum": [
+            "sluzbeni",
+            "medunarodni"
+          ],
+          "description": "Gazette part: sluzbeni (official, default) or medunarodni (international agreements)"
+        },
+        "max_chars": {
+          "type": "number",
+          "description": "Cap on returned text (default 20000, max 100000)"
+        },
+        "offset": {
+          "type": "number",
+          "description": "Character offset into the text for continuing a long act (default 0)"
+        }
+      },
+      "required": []
+    }
+  }
+]

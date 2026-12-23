@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-hr-law",
+  "version": "0.1.0",
+  "description": "Croatia law -- Narodne novine (the Official Gazette of the Republic of Croatia), official part ('službeni dio'): laws, decrees, ordinances, decisions, regulations and the like published from 1990.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-hr-law": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "hr-law"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-hr-law.git"
+  },
+  "mcpName": "io.github.pipeworx-io/hr-law",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "hr-law",
+    "gatewaySlug": "hr-law",
+    "sourceHash": "v1-64f2e96e1d39d4e6fe684ef1445b67b33bfcf08085ffe867c3d469c9c8dedf18",
+    "sourceCommit": "9823044036db17b99f6a3111b1a6f1ff3e698e78"
+  }
+}
